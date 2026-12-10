@@ -3,21 +3,33 @@
   "version": "0.1.0",
   "private": true,
   "dependencies": {
-    "node-sass": "^4.7.2",
     "npm-run-all": "^4.1.2",
     "react": "^16.2.0",
     "react-dom": "^16.2.0",
-    "react-scripts": "1.1.4"
+    "react-scripts": "5.0.1",
+    "sass": "^1.83.0"
   },
   "scripts": {
     "start": "npm-run-all -p watch-css start-js",
     "build": "npm-run-all build-css build-js",
-    "test": "react-scripts test --env=jsdom",
+    "test": "react-scripts test --env=jsdom --watchAll=false",
     "eject": "react-scripts eject",
-    "build-css": "node-sass --include-path ./src  --include-path ./node_modules src/ -o src/compiled",
-    "watch-css": "npm run build-css && node-sass --include-path ./src --include-path ./node_modules src/ -o src/compiled/ --watch",
+    "build-css": "sass --no-source-map --load-path=src --load-path=node_modules src/:src/compiled/",
+    "watch-css": "npm run build-css && sass --no-source-map --load-path=src --load-path=node_modules --watch src/:src/compiled/",
     "start-js": "react-scripts start",
     "build-js": "react-scripts build"
   },
-  "proxy": "http://server:8080"
+  "proxy": "http://server:8080",
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  }
 }

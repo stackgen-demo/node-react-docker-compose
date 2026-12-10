@@ -1,7 +1,7 @@
 
 # Setup and build the client
 
-FROM node:9.4.0-alpine as client
+FROM node:24-slim AS client
 
 WORKDIR /usr/app/client/
 COPY client/package*.json ./
@@ -12,7 +12,7 @@ RUN npm run build
 
 # Setup the server
 
-FROM node:9.4.0-alpine
+FROM node:24-slim
 
 WORKDIR /usr/app/
 COPY --from=client /usr/app/client/build/ ./client/build/
@@ -22,7 +22,7 @@ COPY server/package*.json ./
 RUN npm install -qy
 COPY server/ ./
 
-ENV PORT 8000
+ENV PORT=8000
 
 EXPOSE 8000
 
