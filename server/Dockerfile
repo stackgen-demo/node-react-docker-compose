@@ -1,4 +1,4 @@
-FROM node:9.4.0-alpine
+FROM node:24-slim
 
 WORKDIR /usr/app
 
